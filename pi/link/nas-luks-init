@@ -1,0 +1,70 @@
+#!/opt/nas/venv/bin/python3
+"""nas-luks-init: format the real disk with LUKS2 (adiantum). Owner runs this, interactive.
+
+D7: --batch-mode added to luksFormat; NAS_LINK_CONF env var support.
+"""
+import getpass, hashlib, subprocess, sys, os, json, shutil
+
+def load_config():
+    conf = os.environ.get("NAS_LINK_CONF", "/etc/nas/link.conf")
+    with open(conf) as f:
+        return json.load(f)
+
+def main():
+    cfg = load_config()
+    dev = cfg["luks_device"]; mapper = cfg["mapper"]; owner = cfg.get("upload_owner", "nas"); mp = cfg["mountpoint"]
+    if os.path.ismount(mp):
+        print("ERROR: mountpoint is mounted — unmount first"); return 1
+    r = subprocess.run(["systemctl", "is-active", cfg.get("app_service", "nas.service")],
+                       capture_output=True, text=True)
+    if r.stdout.strip() == "active":
+        print("ERROR: app is running — stop it first"); return 1
+
+    k1 = getpass.getpass("64-hex LUKS key: ").strip()
+    k2 = getpass.getpass("repeat key: ").strip()
+    if k1 != k2:
+        print("keys do not match"); return 1
+    try:
+        key = bytes.fromhex(k1)
+    except ValueError:
+        print("invalid hex"); return 1
+    if len(key) != 32:
+        print("key must be 32 bytes (64 hex chars)"); return 1
+    fingerprint = hashlib.sha256(key).hexdigest()[:8]
+    print(f"key fingerprint (sha256[:8]): {fingerprint}")
+
+    print(f"\nTarget: {dev}")
+    r = subprocess.run(["lsblk", "-o", "NAME,SIZE,MODEL", dev], capture_output=True, text=True)
+    print(r.stdout)
+    confirm = input("Type FORMAT NASDATA to continue: ").strip()
+    if confirm != "FORMAT NASDATA":
+        print("aborted"); return 1
+
+    # D7: --batch-mode so stdin (key-file) isn't asked for confirmation
+    subprocess.run(["cryptsetup", "luksFormat", "--batch-mode", "--type", "luks2",
+                    "--cipher", "xchacha12,aes-adiantum-plain64", "--key-size", "256",
+                    "--hash", "sha256", "--pbkdf", "pbkdf2", "--key-file=-", dev],
+                   input=key, check=True)
+    subprocess.run(["cryptsetup", "open", "--batch-mode", "--type", "luks2",
+                    dev, mapper, "--key-file=-"], input=key, check=True)
+    subprocess.run(["mkfs.ext4", "-L", "nasdata", "-m", "1", f"/dev/mapper/{mapper}"], check=True)
+    subprocess.run(["mount", f"/dev/mapper/{mapper}", mp], check=True)
+    # G2: chown the volume root so the app can write metadata.json
+    subprocess.run(["chown", f"{owner}:{owner}", mp], check=True)
+    subprocess.run(["mkdir", "-p", f"{mp}/uploads"], check=True)
+    subprocess.run(["chown", "-R", f"{owner}:{owner}", f"{mp}/uploads"], check=True)
+    os.makedirs("/var/lib/nas-link", exist_ok=True)
+    subprocess.run(["cryptsetup", "luksHeaderBackup", dev,
+                    "--header-backup-file", "/var/lib/nas-link/luks-header.img"], check=True)
+    os.chmod("/var/lib/nas-link/luks-header.img", 0o600)
+    subprocess.run(["umount", mp], check=True)
+    subprocess.run(["cryptsetup", "close", mapper], check=True)
+
+    print(f"\nDone. Key fingerprint: {fingerprint}")
+    print("Copy the header backup off the Pi:")
+    print(f"  scp {owner}@<pi-address>:/var/lib/nas-link/luks-header.img .")
+    print("Store the LUKS key OFFLINE. Never store it on the Pi.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

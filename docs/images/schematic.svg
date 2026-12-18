@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 945" font-family="Helvetica, Arial, sans-serif"><rect width="1400" height="945" fill="#ffffff"/><rect x="930" y="180" width="440" height="110" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/><text x="30" y="34" text-anchor="start" font-size="21" fill="#1c2733" font-weight="700">Latchkey: power and control schematic</text>
+<rect x="30" y="90" width="150" height="52" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="105.0" y="113.0" text-anchor="middle" font-size="14" font-weight="700">Adapter</text>
+<text x="105.0" y="129.0" text-anchor="middle" font-size="11.5" fill="#44525f">12 V, 5 A</text>
+<polyline points="180,116 430,116" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<path d="M431,107 L449,116 L431,125 Z" fill="#1c2733"/><line x1="449" y1="106" x2="449" y2="126" stroke="#1c2733" stroke-width="3"/>
+<text x="440" y="100" text-anchor="middle" font-size="12" fill="#1c2733">D1 1N5822</text>
+<polyline points="449,116 1275,116" fill="none" stroke="#c62828" stroke-width="3"/>
+<circle cx="220" cy="116" r="4" fill="#c62828"/>
+<circle cx="340" cy="116" r="4" fill="#c62828"/>
+<polyline points="340,116 340,82" fill="none" stroke="#1565c0" stroke-width="2.2"/>
+<rect x="270" y="50" width="140" height="32" rx="6" fill="#f4f6f9" stroke="#1565c0" stroke-width="1.6"/>
+<text x="340.0" y="71.0" text-anchor="middle" font-size="14" font-weight="700">100k / 22k</text>
+<text x="418" y="71" text-anchor="start" font-size="12" fill="#1565c0" font-weight="700">GPIO39</text>
+<polyline points="220,116 220,185" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="262,140 262,154" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="251,154 273,154" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="251,161 273,161" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="262,161 262,173" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="252,173 272,173" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="256,177 268,177" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="260,181 264,181" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<text x="279" y="162" text-anchor="start" font-size="11.5" fill="#1c2733">100 uF</text>
+<polyline points="220,140 262,140" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="145" y="185" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="220.0" y="207.0" text-anchor="middle" font-size="14" font-weight="700">TP5100</text>
+<text x="220.0" y="223.0" text-anchor="middle" font-size="11.5" fill="#44525f">Li-ion charger</text>
+<rect x="30" y="268" width="100" height="32" rx="6" fill="#f4f6f9" stroke="#1565c0" stroke-width="1.6"/>
+<text x="80.0" y="289.0" text-anchor="middle" font-size="14" font-weight="700">100k / 100k</text>
+<polyline points="145,210 80,210 80,268" fill="none" stroke="#1565c0" stroke-width="2.2"/>
+<text x="80" y="316" text-anchor="middle" font-size="12" fill="#1565c0" font-weight="700">GPIO36</text>
+<text x="140" y="203" text-anchor="end" font-size="11" fill="#1c2733">CHG</text>
+<polyline points="220,235 220,290" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="262,243 262,257" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="251,257 273,257" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="251,264 273,264" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="262,264 262,276" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="252,276 272,276" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="256,280 268,280" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="260,284 264,284" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<text x="279" y="265" text-anchor="start" font-size="11.5" fill="#1c2733">470 uF</text>
+<polyline points="220,243 262,243" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="145" y="290" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="220.0" y="312.0" text-anchor="middle" font-size="14" font-weight="700">HW391 BMS</text>
+<text x="220.0" y="328.0" text-anchor="middle" font-size="11.5" fill="#44525f">2S protection</text>
+<polyline points="220,340 220,372" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="145" y="372" width="150" height="46" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="220.0" y="392.0" text-anchor="middle" font-size="14" font-weight="700">2 x 18650</text>
+<text x="220.0" y="408.0" text-anchor="middle" font-size="11.5" fill="#44525f">2S pack</text>
+<polyline points="295,315 372,315" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<circle cx="330" cy="315" r="4" fill="#c62828"/>
+<polyline points="330,315 330,350" fill="none" stroke="#1565c0" stroke-width="2.2"/>
+<rect x="312" y="350" width="110" height="32" rx="6" fill="#f4f6f9" stroke="#1565c0" stroke-width="1.6"/>
+<text x="367.0" y="371.0" text-anchor="middle" font-size="14" font-weight="700">100k / 22k</text>
+<text x="367" y="398" text-anchor="middle" font-size="12" fill="#1565c0" font-weight="700">GPIO34</text>
+<polyline points="372,315 396,301" fill="none" stroke="#1c2733" stroke-width="2.6"/>
+<circle cx="372" cy="315" r="3.5" fill="#fff" stroke="#1c2733" stroke-width="1.6"/><circle cx="400" cy="315" r="3.5" fill="#fff" stroke="#1c2733" stroke-width="1.6"/>
+<text x="386" y="292" text-anchor="middle" font-size="11.5" fill="#1c2733">Switch</text>
+<polyline points="404,315 450,315" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<path d="M451,306 L469,315 L451,324 Z" fill="#1c2733"/><line x1="469" y1="305" x2="469" y2="325" stroke="#1c2733" stroke-width="3"/>
+<text x="460" y="299" text-anchor="middle" font-size="12" fill="#1c2733">D2 1N5822</text>
+<polyline points="469,315 510,315 510,116" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<circle cx="510" cy="116" r="4" fill="#c62828"/>
+<text x="690" y="106" text-anchor="start" font-size="12" fill="#c62828" font-weight="700">Main rail: about 12 V on mains, 8 V on battery</text>
+<circle cx="556" cy="116" r="4" fill="#c62828"/>
+<polyline points="556,116 556,130" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="545,130 567,130" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="545,137 567,137" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="556,137 556,149" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="546,149 566,149" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="550,153 562,153" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="554,157 558,157" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<text x="573" y="138" text-anchor="start" font-size="11.5" fill="#1c2733">1000 uF</text>
+<circle cx="660" cy="116" r="4" fill="#c62828"/>
+<polyline points="660,116 660,205" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="590" y="205" width="140" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="660.0" y="227.0" text-anchor="middle" font-size="14" font-weight="700">LM2596 buck</text>
+<text x="660.0" y="243.0" text-anchor="middle" font-size="11.5" fill="#44525f">5.0 V, always on</text>
+<polyline points="660,255 660,300" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<polyline points="590,420 590,300 880,300 880,272 930,272" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<circle cx="660" cy="300" r="4" fill="#b26a00"/>
+<text x="600" y="318" text-anchor="start" font-size="12" fill="#b26a00" font-weight="700">5 V logic rail</text>
+<text x="600" y="333" text-anchor="start" font-size="11" fill="#b26a00">also feeds the sensors,</text>
+<text x="600" y="347" text-anchor="start" font-size="11" fill="#b26a00">LCDs and LED board</text>
+<text x="1172" y="200" text-anchor="middle" font-size="14" fill="#1c2733" font-weight="700">Opto relay module</text>
+<text x="1172" y="217" text-anchor="middle" font-size="11.5" fill="#44525f">active-low, jumper removed</text>
+<text x="936" y="210" text-anchor="start" font-size="11.5" fill="#1c2733">IN1</text>
+<text x="936" y="232" text-anchor="start" font-size="11.5" fill="#1c2733">IN2</text>
+<text x="936" y="254" text-anchor="start" font-size="11.5" fill="#1c2733">VCC</text>
+<text x="936" y="276" text-anchor="start" font-size="11.5" fill="#1c2733">JD-VCC</text>
+<circle cx="1060" cy="116" r="4" fill="#c62828"/>
+<polyline points="1060,116 1060,236" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="1060,236 1073,262" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1060,266 1060,320" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<text x="1080" y="243" text-anchor="start" font-size="11" fill="#1c2733">COM</text>
+<text x="1080" y="276" text-anchor="start" font-size="11" fill="#1c2733">NO</text>
+<text x="1048" y="256" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">K2</text>
+<circle cx="1275" cy="116" r="4" fill="#c62828"/>
+<polyline points="1275,116 1275,236" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="1275,236 1288,262" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1275,266 1275,320" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<text x="1295" y="243" text-anchor="start" font-size="11" fill="#1c2733">COM</text>
+<text x="1295" y="276" text-anchor="start" font-size="11" fill="#1c2733">NO</text>
+<text x="1263" y="256" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">K1</text>
+<rect x="990" y="320" width="140" height="48" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1060.0" y="341.0" text-anchor="middle" font-size="14" font-weight="700">XL6009 boost</text>
+<text x="1060.0" y="357.0" text-anchor="middle" font-size="11.5" fill="#44525f">14 V</text>
+<polyline points="1060,368 1060,396" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="990" y="396" width="140" height="48" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1060.0" y="417.0" text-anchor="middle" font-size="14" font-weight="700">LM2596 buck</text>
+<text x="1060.0" y="433.0" text-anchor="middle" font-size="11.5" fill="#44525f">5.2 V</text>
+<polyline points="1060,444 1060,560" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<circle cx="1060" cy="466" r="4" fill="#c62828"/>
+<polyline points="1060,466 1100,466" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="1100,466 1100,480" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="1089,480 1111,480" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1089,487 1111,487" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1100,487 1100,499" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="1090,499 1110,499" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="1094,503 1106,503" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="1098,507 1102,507" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1117" y="488" text-anchor="start" font-size="11.5" fill="#1c2733">1000 uF</text>
+<text x="982" y="349" text-anchor="end" font-size="12" fill="#c62828" font-weight="700">Pi</text>
+<rect x="1205" y="320" width="140" height="48" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1275.0" y="341.0" text-anchor="middle" font-size="14" font-weight="700">XL6009 boost</text>
+<text x="1275.0" y="357.0" text-anchor="middle" font-size="11.5" fill="#44525f">14 V</text>
+<polyline points="1275,368 1275,396" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="1205" y="396" width="140" height="48" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1275.0" y="417.0" text-anchor="middle" font-size="14" font-weight="700">LM2596 buck</text>
+<text x="1275.0" y="433.0" text-anchor="middle" font-size="11.5" fill="#44525f">5.03 V</text>
+<polyline points="1275,444 1275,560" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<circle cx="1275" cy="466" r="4" fill="#c62828"/>
+<polyline points="1275,466 1315,466" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="1315,466 1315,480" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="1304,480 1326,480" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1304,487 1326,487" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1315,487 1315,499" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="1305,499 1325,499" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="1309,503 1321,503" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="1313,507 1317,507" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1332" y="488" text-anchor="start" font-size="11.5" fill="#1c2733">1000 uF</text>
+<text x="1197" y="349" text-anchor="end" font-size="12" fill="#c62828" font-weight="700">Disk</text>
+<circle cx="1060" cy="520" r="4" fill="#c62828"/>
+<polyline points="1060,520 1022,520" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="1022,520 1022,534" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="1011,534 1033,534" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1011,541 1033,541" fill="none" stroke="#1c2733" stroke-width="3"/>
+<polyline points="1022,541 1022,553" fill="none" stroke="#1c2733" stroke-width="2.2"/>
+<polyline points="1012,553 1032,553" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="1016,557 1028,557" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<polyline points="1020,561 1024,561" fill="none" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1039" y="542" text-anchor="start" font-size="11.5" fill="#1c2733"></text>
+<text x="1005" y="536" text-anchor="end" font-size="11.5" fill="#1c2733">470 uF</text>
+<rect x="975" y="575" width="170" height="110" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1060.0" y="619.0" text-anchor="middle" font-size="14" font-weight="700">Raspberry Pi 3B+</text>
+<text x="1060.0" y="635.0" text-anchor="middle" font-size="11.5" fill="#44525f">5.2 V on pins 2 and 6</text>
+<text x="1060.0" y="651.0" text-anchor="middle" font-size="11.5" fill="#44525f">USB 2.0, network</text>
+<polyline points="1060,560 1060,575" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<rect x="1190" y="575" width="170" height="110" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="1275.0" y="619.0" text-anchor="middle" font-size="14" font-weight="700">1 TB SATA disk</text>
+<text x="1275.0" y="635.0" text-anchor="middle" font-size="11.5" fill="#44525f">JM20329 USB bridge</text>
+<text x="1275.0" y="651.0" text-anchor="middle" font-size="11.5" fill="#44525f">USB 5 V wire cut</text>
+<polyline points="1275,560 1275,575" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="1145,640 1190,640" fill="none" stroke="#00838f" stroke-width="2.2"/>
+<text x="1167" y="704" text-anchor="middle" font-size="11.5" fill="#00838f" font-weight="700">USB data + ground</text>
+<rect x="480" y="420" width="220" height="330" rx="8" fill="#eef2fb" stroke="#1c2733" stroke-width="2.2"/>
+<text x="590" y="575" text-anchor="middle" font-size="17" fill="#1c2733" font-weight="700">ESP32 DevKit</text>
+<text x="590" y="595" text-anchor="middle" font-size="13" fill="#44525f">guard</text>
+<text x="590" y="437" text-anchor="middle" font-size="11.5" fill="#1c2733">VIN</text>
+<polyline points="440,458 480,458" fill="none" stroke="#1565c0" stroke-width="2.2"/>
+<text x="488" y="462" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">39</text>
+<text x="434" y="462" text-anchor="end" font-size="12" fill="#1565c0" font-weight="700">Adapter sense</text>
+<polyline points="440,483 480,483" fill="none" stroke="#1565c0" stroke-width="2.2"/>
+<text x="488" y="487" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">34</text>
+<text x="434" y="487" text-anchor="end" font-size="12" fill="#1565c0" font-weight="700">Battery sense</text>
+<polyline points="440,508 480,508" fill="none" stroke="#1565c0" stroke-width="2.2"/>
+<text x="488" y="512" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">36</text>
+<text x="434" y="512" text-anchor="end" font-size="12" fill="#1565c0" font-weight="700">Charge sense</text>
+<rect x="250" y="533" width="150" height="34" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="325.0" y="555.0" text-anchor="middle" font-size="14" font-weight="700">Tamper switch</text>
+<polyline points="400,550 480,550" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="488" y="554" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">27</text>
+<rect x="250" y="578" width="150" height="34" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="325.0" y="600.0" text-anchor="middle" font-size="14" font-weight="700">LDR module</text>
+<polyline points="400,595 480,595" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="488" y="599" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">32</text>
+<rect x="250" y="623" width="150" height="34" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="325.0" y="645.0" text-anchor="middle" font-size="14" font-weight="700">PIR sensor</text>
+<polyline points="400,640 480,640" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="488" y="644" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">35</text>
+<rect x="250" y="668" width="150" height="34" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="325.0" y="690.0" text-anchor="middle" font-size="14" font-weight="700">Push button</text>
+<polyline points="400,685 480,685" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="488" y="689" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">33</text>
+<rect x="250" y="713" width="150" height="34" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="325.0" y="735.0" text-anchor="middle" font-size="14" font-weight="700">Buzzer</text>
+<polyline points="400,730 480,730" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="488" y="734" text-anchor="start" font-size="12" fill="#1c2733" font-weight="700">14</text>
+<polyline points="700,455 800,455 800,206 930,206" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="692" y="459" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">25</text>
+<polyline points="700,480 822,480 822,228 930,228" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="692" y="484" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">26</text>
+<polyline points="700,505 844,505 844,250 930,250" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<text x="692" y="509" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">3V3</text>
+<text x="692" y="581" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">17</text>
+<polyline points="700,577 800,577" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="692" y="607" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">16</text>
+<polyline points="700,603 800,603" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+<rect x="724" y="570" width="42" height="14" fill="#fff" stroke="#1c2733" stroke-width="1.6"/>
+<text x="745" y="563" text-anchor="middle" font-size="11.5" fill="#1c2733">1k</text>
+<rect x="800" y="555" width="120" height="70" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="860.0" y="579.0" text-anchor="middle" font-size="14" font-weight="700">CP2102</text>
+<text x="860.0" y="595.0" text-anchor="middle" font-size="11.5" fill="#44525f">RXD / TXD</text>
+<text x="860.0" y="611.0" text-anchor="middle" font-size="11.5" fill="#44525f">VCC not used</text>
+<polyline points="920,590 975,590" fill="none" stroke="#00838f" stroke-width="2.2"/>
+<text x="947" y="583" text-anchor="middle" font-size="11" fill="#00838f" font-weight="700">USB</text>
+<text x="692" y="684" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">21</text>
+<polyline points="700,680 775,680 775,782" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<text x="692" y="709" text-anchor="end" font-size="12" fill="#1c2733" font-weight="700">22</text>
+<polyline points="700,705 722,705 722,800" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<polyline points="310,782 1010,782" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<polyline points="330,800 1030,800" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<text x="1042" y="787" text-anchor="start" font-size="11.5" fill="#b26a00" font-weight="700">SDA</text>
+<text x="1042" y="805" text-anchor="start" font-size="11.5" fill="#6a1b9a" font-weight="700">SCL</text>
+<polyline points="310,782 310,825" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<polyline points="330,800 330,825" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<circle cx="310" cy="782" r="4" fill="#b26a00"/>
+<circle cx="330" cy="800" r="4" fill="#6a1b9a"/>
+<rect x="250" y="825" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="325.0" y="847.0" text-anchor="middle" font-size="14" font-weight="700">LCD: ESP status</text>
+<text x="325.0" y="863.0" text-anchor="middle" font-size="11.5" fill="#44525f">0x27</text>
+<polyline points="525,782 525,825" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<polyline points="545,800 545,825" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<circle cx="525" cy="782" r="4" fill="#b26a00"/>
+<circle cx="545" cy="800" r="4" fill="#6a1b9a"/>
+<rect x="465" y="825" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="540.0" y="847.0" text-anchor="middle" font-size="14" font-weight="700">LCD: Pi and disk</text>
+<text x="540.0" y="863.0" text-anchor="middle" font-size="11.5" fill="#44525f">0x26</text>
+<polyline points="740,782 740,825" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<polyline points="760,800 760,825" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<circle cx="740" cy="782" r="4" fill="#b26a00"/>
+<circle cx="760" cy="800" r="4" fill="#6a1b9a"/>
+<rect x="680" y="825" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="755.0" y="847.0" text-anchor="middle" font-size="14" font-weight="700">LCD: power</text>
+<text x="755.0" y="863.0" text-anchor="middle" font-size="11.5" fill="#44525f">0x25</text>
+<polyline points="955,782 955,825" fill="none" stroke="#b26a00" stroke-width="2.2"/>
+<polyline points="975,800 975,825" fill="none" stroke="#6a1b9a" stroke-width="2.2"/>
+<circle cx="955" cy="782" r="4" fill="#b26a00"/>
+<circle cx="975" cy="800" r="4" fill="#6a1b9a"/>
+<rect x="895" y="825" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#1c2733" stroke-width="1.6"/>
+<text x="970.0" y="847.0" text-anchor="middle" font-size="14" font-weight="700">PCF8574T, 6 LEDs</text>
+<text x="970.0" y="863.0" text-anchor="middle" font-size="11.5" fill="#44525f">0x23</text>
+<text x="30" y="920" text-anchor="start" font-size="12.5" fill="#1c2733">All grounds are common. GPIO25 switches the disk (K1) and GPIO26 the Pi (K2). 100 nF across the lower resistor of each sense divider.</text></svg>

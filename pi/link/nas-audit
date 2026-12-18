@@ -1,0 +1,75 @@
+#!/opt/nas/venv/bin/python3
+"""nas-audit: run NAS audits and print a report."""
+import sys, os, json, subprocess
+sys.path.insert(0, "/opt/nas-link")
+import audits
+
+
+def report():
+    r = audits.run_all_audits()
+    clean = True
+    print("=== NAS AUDIT ===")
+    for cat, label in [("usb", "USB"), ("net", "Network"), ("fs", "Integrity"), ("mal", "Malware")]:
+        items = r[cat]
+        print(f"[{'CLEAN' if not items else 'FAIL'}] {label}")
+        for i in items:
+            clean = False
+            print(f"    - {i}")
+    # ports vs baseline (warnings only)
+    try:
+        with open("/etc/nas/port-baseline.json") as f:
+            base = set(json.load(f))
+    except (OSError, json.JSONDecodeError):
+        base = set()
+    cur = set()
+    out = subprocess.run(["ss", "-tln"], capture_output=True, text=True).stdout
+    for line in out.splitlines()[1:]:
+        p = line.split()
+        if len(p) >= 4:
+            cur.add(p[3])
+    for port in sorted(cur - base):
+        print(f"[WARN] new listening port: {port}")
+    for port in sorted(base - cur):
+        print(f"[WARN] missing listening port: {port}")
+    print("=== " + ("CLEAN" if clean else "FAIL") + " ===")
+    return 0 if clean else 1
+
+
+def accept_baseline():
+    if input("Regenerate integrity manifest + port baseline? (type YES): ").strip() != "YES":
+        print("aborted"); return 1
+    os.makedirs("/etc/nas", exist_ok=True)
+    m = audits.build_manifest()
+    with open(audits.MANIFEST_PATH, "w") as f:
+        json.dump(m, f, indent=2)
+    os.chmod(audits.MANIFEST_PATH, 0o600)
+    cur = set()
+    out = subprocess.run(["ss", "-tln"], capture_output=True, text=True).stdout
+    for line in out.splitlines()[1:]:
+        p = line.split()
+        if len(p) >= 4:
+            cur.add(p[3])
+    with open("/etc/nas/port-baseline.json", "w") as f:
+        json.dump(sorted(cur), f, indent=2)
+    os.chmod("/etc/nas/port-baseline.json", 0o600)
+    print("baseline accepted")
+
+
+def unmount_unknown():
+    # list non-root non-boot mounts
+    out = subprocess.run(["findmnt", "-rn", "-o", "TARGET,SOURCE,FSTYPE"], capture_output=True, text=True).stdout
+    known = {"/", "/boot", "/boot/firmware", "/mnt/storage", "/dev", "/dev/shm", "/run", "/sys", "/proc", "/tmp"}
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[0] not in known:
+            if input(f"unmount {parts[0]} ({parts[1]})? (y/N): ").strip().lower() == "y":
+                subprocess.run(["umount", parts[0]])
+
+
+if __name__ == "__main__":
+    if "--accept-baseline" in sys.argv:
+        accept_baseline()
+    elif "--unmount-unknown" in sys.argv:
+        unmount_unknown()
+    else:
+        sys.exit(report())

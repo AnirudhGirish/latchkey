@@ -1,0 +1,10 @@
+[Unit]
+Description=Block Bluetooth radio at boot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/rfkill block bluetooth
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

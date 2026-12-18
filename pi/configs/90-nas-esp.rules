@@ -1,0 +1,5 @@
+# ESP32 USB-UART adapter (CP2102) -> stable /dev/nas-esp
+# Serial "0001" is generic, so pin by VID:PID AND USB port path.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", KERNELS=="1-1.1.2", SYMLINK+="nas-esp", GROUP="root", MODE="0600"
+# Keep the parent USB device from autosuspending.
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea60", ATTR{power/control}="on"

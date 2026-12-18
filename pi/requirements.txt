@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+uvloop
+python-multipart
+pyserial
+cryptography

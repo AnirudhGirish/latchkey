@@ -1,0 +1,6 @@
+[Unit]
+Description=Read disk SMART status
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/nas-smart-poll

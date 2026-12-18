@@ -1,0 +1,61 @@
+#!/opt/nas/venv/bin/python3
+"""nas-admin-unlock: manual recovery — open LUKS with a hidden-typed key.
+
+D7: checks nas-esp-link is stopped first; refuses if mapper exists.
+"""
+import getpass, subprocess, sys, os, json
+
+def load_config():
+    conf = os.environ.get("NAS_LINK_CONF", "/etc/nas/link.conf")
+    with open(conf) as f:
+        return json.load(f)
+
+def main():
+    cfg = load_config()
+    mapper = cfg["mapper"]
+    mp = cfg["mountpoint"]
+    mapper_dev = f"/dev/mapper/{mapper}"
+    if os.path.exists(mapper_dev):
+        print(f"ERROR: mapper {mapper_dev} already exists")
+        return 1
+    if os.path.ismount(mp):
+        print(f"ERROR: {mp} is already mounted")
+        return 1
+    # check nas-esp-link is stopped
+    link_svc = "nas-esp-link.service"
+    r = subprocess.run(["systemctl", "is-active", link_svc], capture_output=True, text=True)
+    if r.stdout.strip() == "active":
+        print(f"WARNING: {link_svc} is active — it will conflict with manual unlock.")
+        resp = input(f"Stop {link_svc} now? (yes/no): ").strip().lower()
+        if resp == "yes":
+            subprocess.run(["systemctl", "stop", link_svc], check=True)
+            print(f"{link_svc} stopped.")
+        else:
+            print(f"Refusing to proceed while {link_svc} is active.")
+            return 1
+
+    key_hex = getpass.getpass("64-hex LUKS key: ").strip()
+    try:
+        key = bytes.fromhex(key_hex)
+    except ValueError:
+        print("invalid hex key"); return 1
+    if len(key) != 32:
+        print("key must be 32 bytes (64 hex chars)"); return 1
+    print(f"key fingerprint (sha256[:8]): {hashlib.sha256(key).hexdigest()[:8]}")
+    r = subprocess.run(["cryptsetup", "open", "--batch-mode", "--type", "luks2",
+                        cfg["luks_device"], mapper, "--key-file=-"],
+                       input=key, capture_output=True)
+    del key
+    if r.returncode != 0:
+        print("cryptsetup open failed:", r.stderr.decode())
+        return 1
+    subprocess.run(["e2fsck", "-p", mapper_dev])
+    subprocess.run(["mount", "-o", "noatime,nodiratime,errors=remount-ro",
+                    mapper_dev, mp])
+    subprocess.run(["systemctl", "start", cfg.get("app_service", "nas.service")])
+    print("unlocked, mounted, app started")
+    return 0
+
+if __name__ == "__main__":
+    import hashlib
+    sys.exit(main())

@@ -1,0 +1,49 @@
+#!/opt/nas/venv/bin/python3
+"""nas-status: show link state, health, mount state, adapter info.
+
+D9: logs adapter USB port path; warns if /dev/nas-esp missing.
+"""
+import json, time, subprocess, sys, os, glob
+
+def main():
+    try:
+        st = json.load(open("/run/nas-link/status.json"))
+    except (OSError, json.JSONDecodeError):
+        print("daemon not running (no /run/nas-link/status.json)")
+        return 1
+    print(f"stage:            {st.get('stage', '?')}")
+    print(f"fault:            {st.get('fault') or 'none'}")
+    print(f"disk_open:        {st.get('disk_open')}")
+    print(f"bad_frames:       {st.get('bad_frames', 0)}")
+    lp = st.get("last_ping_ts", 0)
+    if lp:
+        print(f"last PING age:    {time.time() - lp:.1f}s")
+    else:
+        print("last PING age:    never")
+    # mount state
+    r = subprocess.run(["findmnt", "-n", "/mnt/storage"], capture_output=True, text=True)
+    print(f"mount /mnt/storage: {'mounted' if r.returncode == 0 else 'not mounted'}")
+    # nas.service
+    r = subprocess.run(["systemctl", "is-active", "nas.service"], capture_output=True, text=True)
+    print(f"nas.service:      {r.stdout.strip()}")
+    # D9: adapter info
+    if os.path.exists("/dev/nas-esp"):
+        real = os.path.realpath("/dev/nas-esp")
+        print(f"adapter:          {real}")
+        # find USB port path
+        for d in glob.glob("/sys/bus/usb/devices/*"):
+            try:
+                vid = open(f"{d}/idVendor").read().strip()
+                pid = open(f"{d}/idProduct").read().strip()
+                if vid == "10c4" and pid == "ea60":
+                    port = open(f"{d}/devpath").read().strip()
+                    print(f"adapter USB port: {port}")
+                    break
+            except OSError:
+                pass
+    else:
+        print("adapter:          /dev/nas-esp MISSING — check USB connection!")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

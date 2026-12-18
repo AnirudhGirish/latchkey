@@ -1,0 +1,43 @@
+#!/usr/bin/python3
+import json, os, subprocess, sys, time
+
+FORCE_FAILED = "--force-failed" in sys.argv
+
+def main():
+    os.makedirs("/run/nas", exist_ok=True)
+    tmp = "/run/nas/smart.json.tmp"
+    out = "/run/nas/smart.json"
+    data = {"status": "unknown", "ts": int(time.time()), "temp_c": None,
+            "power_on_hours": None, "model": "", "serial": ""}
+    args = ["smartctl", "--json", "-H", "-i", "-A", "-d", "sat", "/dev/sda"]
+    if not FORCE_FAILED:
+        args.insert(2, "-n"); args.insert(3, "standby")
+    r = subprocess.run(args, capture_output=True, text=True)
+    if r.returncode == 2 and not FORCE_FAILED:
+        # drive in standby: leave status unknown, do not spin it up
+        pass
+    else:
+        try:
+            j = json.loads(r.stdout)
+        except json.JSONDecodeError:
+            j = {}
+        data["model"] = j.get("model_name", "")
+        data["serial"] = j.get("serial_number", "")
+        if FORCE_FAILED:
+            data["status"] = "failed"
+        else:
+            passed = j.get("smart_status", {}).get("passed")
+            data["status"] = "passed" if passed else ("failed" if passed is False else "unknown")
+        data["temp_c"] = j.get("temperature", {}).get("current")
+        data["power_on_hours"] = j.get("power_on_time", {}).get("hours")
+    with open(tmp, "w") as f:
+        json.dump(data, f)
+    os.replace(tmp, out)
+    os.chmod(out, 0o644)
+    try:
+        os.chown(out, 1000, 1000)
+    except OSError:
+        pass
+
+if __name__ == "__main__":
+    main()

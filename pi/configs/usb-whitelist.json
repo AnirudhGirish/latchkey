@@ -1,0 +1,7 @@
+[
+  {"vid":"1d6b","pid":"0002","serial":null,"port":null,"desc":"USB root hub"},
+  {"vid":"0424","pid":"2514","serial":null,"port":null,"desc":"SMSC USB 2.0 hub"},
+  {"vid":"0424","pid":"7800","serial":null,"port":null,"desc":"SMSC LAN7800 Ethernet"},
+  {"vid":"152d","pid":"2329","serial":"<USB_SERIAL>","port":"1.1.3","desc":"JMicron HDD bridge"},
+  {"vid":"10c4","pid":"ea60","serial":"<USB_SERIAL>","port":"1.1.2","desc":"ESP32 USB-UART CP2102"}
+]
