@@ -2,6 +2,7 @@
 
 **A tamper-aware, encrypted home file server that does not trust its own computer with the key.**
 
+[![CI](https://github.com/AnirudhGirish/latchkey/actions/workflows/ci.yml/badge.svg)](https://github.com/AnirudhGirish/latchkey/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![ESP32](https://img.shields.io/badge/guard-ESP32-informational)
 ![Raspberry Pi 3B+](https://img.shields.io/badge/server-Raspberry%20Pi%203B%2B-informational)

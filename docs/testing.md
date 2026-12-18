@@ -28,6 +28,8 @@ python3 pi/tests/test_daemon.py
 python3 pi/tests/test_poweroff.py
 ```
 
+GitHub runs these on every push and also compiles the firmware. The compiled firmware uses 76% of program space and 15% of RAM.
+
 `test_e2e.py` needs root on a spare Pi. It creates a temporary encrypted image and uses `esp_sim.py` in place of the guard. It has not been rerun since the code was recovered.
 
 ## More measurements
