@@ -11,8 +11,8 @@ jobs:
   pi:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install -r pi/requirements.txt
@@ -23,12 +23,13 @@ jobs:
   firmware:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: arduino/compile-sketches@v1
         with:
           fqbn: esp32:esp32:esp32
           platforms: |
             - name: esp32:esp32
+              version: 3.3.13
               source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
           libraries: |
             - name: LiquidCrystal I2C

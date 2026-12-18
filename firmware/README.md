@@ -4,9 +4,10 @@
 
 ## Flash
 
-1. Open the sketch in the Arduino IDE and select **ESP32 Dev Module**.
-2. Install **LiquidCrystal_I2C** by Frank de Brabander. The other libraries come with the ESP32 board package.
-3. Check the settings at the top of the file, then upload.
+1. Install the **esp32** board package by Espressif, version **3.3.13**. Version 4.0 doesn't work, because it removed a crypto header this firmware uses.
+2. Open the sketch in the Arduino IDE and select **ESP32 Dev Module**.
+3. Install **LiquidCrystal_I2C** by Frank de Brabander. The other libraries come with the ESP32 board package.
+4. Check the settings at the top of the file, then upload.
 
 | Setting | Default | Meaning |
 |---|---|---|
