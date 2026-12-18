@@ -10,7 +10,9 @@
 
 I designed and built Latchkey from the circuit up to the security model. A Raspberry Pi serves the files. A separate ESP32 holds the disk key, watches the enclosure and controls the power. If someone opens the box, the disk is locked first and then loses power.
 
-![Inside the build, with the main parts labelled](docs/images/build-annotated.jpg)
+![Animation: the guard checks its sensors, powers the disk and server, and sends the key. When the case opens, the disk locks and the power is cut.](docs/images/hero.gif)
+
+*Simplified animation. See the [real build](docs/build-process.md#4-assembly-and-bring-up) and the [full schematic](docs/hardware.md).*
 
 | 0.27 s | 5.2x | 85 s to 3.7 s | 18 ms |
 |---|---|---|---|
@@ -109,7 +111,7 @@ The full stories, including what failed first, are in the **[engineering log](do
 | | |
 |---|---|
 | [Architecture](docs/architecture.md) | Trust boundaries, security layers, network and optimisation |
-| [Build process](docs/build-process.md) | Component selection, breadboard, perfboard and assembly |
+| [Build process](docs/build-process.md) | Component selection, breadboard, perfboard, assembly and a photo of the build |
 | [Engineering log](docs/engineering-log.md) | Problems, causes, fixes and design decisions |
 | [Hardware](docs/hardware.md) | Parts, schematic, pin map and power design |
 | [Protocol](docs/protocol.md) | Serial messages and key release |
